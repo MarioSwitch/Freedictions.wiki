@@ -1,11 +1,21 @@
 Cette page indique la démarche permettant d'installer une instance de _Freedictions_ sur votre serveur.
 
 # Pré-requis
+## Nécessaire
 - Serveur Web (`Apache` ou `nginx`) pouvant exécuter `PHP`
-- Logiciel de gestion de bases de données `MySQL` / `MariaDB`
+- Système de Gestion de Bases de Données (SGBD) `MySQL` / `MariaDB`
 - `RewriteRules` fonctionnelles 
 
-_Testé avec PHP x.xx.xx et MariaDB x.xx.xx. Peut toutefois fonctionner avec des versions plus anciennes et/ou plus récentes._
+Afin de garantir la sécurité de votre installation, installez et utilisez de préférence les dernières versions de ces logiciels.
+
+## Versions utilisées pour l'installation publique
+- Serveur Web : Apache 2.4.58 et PHP 8.2.12
+- Système de Gestion de Bases de Données (SGBD) : MariaDB 10.4.32
+- Optionnel : phpMyAdmin 5.2.1
+
+Les versions citées ci-dessus sont utilisées pour le développement, et sont, par conséquent, supportées.
+
+_Freedictions_ peut toutefois fonctionner avec des versions plus anciennes et/ou plus récentes, sans pour autant garantir son fonctionnement intégral.
 
 # Étape ?/? : Configuration de votre installation
 ## Fichier ``config.php``
@@ -29,3 +39,7 @@ const CONFIG_PATH = "/v3"; // Répertoire où se situe le site sur le serveur we
 
 ## Autres configurations
 N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /v3/`` »), en remplaçant « ``/v3/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
+
+# Notes
+## Responsabilité des auteurs et contributeurs du logiciel
+Nous rappelons que les auteurs principaux (**_MarioSwitch_** et **_yoshakami_**), ainsi que tous les contributeurs ayant participé au projet, de quelque manière que ce soit, ne sauraient être tenus responsables de tout contenu publié sur une installation publique.
