@@ -1,1 +1,1 @@
-Welcome to the Freedictions wiki!
+Bienvenue sur le wiki de **_Freedictions_** !
