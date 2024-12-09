@@ -1,23 +1,47 @@
-Cette page indique la démarche permettant d'installer une instance de _Freedictions_ sur votre serveur.
+Cette page indique la démarche permettant d'installer une instance de _Freedictions_ sur votre serveur, qu'il soit public ou privé.
+
+> [!WARNING]
+> 
+> **VOUS** êtes responsables du contenu publié par les utilisateurs de votre installation. Ceci inclus les noms d'utilisateurs, les prédictions, leurs précisions et leurs choix de réponse.
+>
+> **EN AUCUN CAS** les auteurs initiaux (_MarioSwitch_ et _yoshakami_), ainsi que tous les contributeurs ayant participé au projet, de quelque manière que ce soit, ne sauraient être tenus responsables de tout contenu publié sur une installation publique.
 
 # Pré-requis
-## Nécessaire
-- Serveur Web (`Apache` ou `nginx`) pouvant exécuter `PHP`
-- Système de Gestion de Bases de Données (SGBD) `MySQL` / `MariaDB`
-- `RewriteRules` fonctionnelles 
+Pour exécuter une instance de _Freedictions_, vous devez posséder les éléments suivants :
+- Serveur Web : [Apache](https://httpd.apache.org/) pouvant exécuter des scripts [PHP](https://www.php.net/)
+- Système de Gestion de Bases de Données (SGBD) : [MariaDB](https://mariadb.org/)
 
-Afin de garantir la sécurité de votre installation, installez et utilisez de préférence les dernières versions de ces logiciels.
+Si vous n'avez pas ces logiciels, téléchargez et installez-les en suivant les guides disponibles sur leurs sites respectifs.
 
-## Versions utilisées pour l'installation publique
-- Serveur Web : Apache 2.4.58 et PHP 8.2.12
-- Système de Gestion de Bases de Données (SGBD) : MariaDB 10.4.32
-- Optionnel : phpMyAdmin 5.2.1
+> [!NOTE]
+> 
+> Pour le développement, nous utilisons les versions suivantes : Apache 2.4.58, PHP 8.2.12 et MariaDB 10.4.32 (+ [phpMyAdmin](https://www.phpmyadmin.net/) 5.2.1).
+> 
+> _Freedictions_ peut tout à fait fonctionner avec des versions plus anciennes et/ou plus récentes, mais nous ne pouvons garantir son fonctionnement intégral.
 
-Les versions citées ci-dessus sont utilisées pour le développement, et sont, par conséquent, supportées.
+## Activation des réécritures d'URL
+Les réécritures d'URL (appelées `RewriteRule`) sont nécessaires au bon fonctionnement du projet.
 
-_Freedictions_ peut toutefois fonctionner avec des versions plus anciennes et/ou plus récentes, sans pour autant garantir son fonctionnement intégral.
+Pour s'assurer de leur activation, vérifiez les points suivants :
+- Le module `mod_rewrite` est activé.
+    1. Localisez votre fichier de configuration Apache (situé à `/etc/apache2/conf/httpd.conf` (sur une distribution Linux) ou à `C:/xampp/apache/conf/httpd.conf` (sur Windows, en utilisant la solution tout-en-un [XAMPP](https://www.apachefriends.org/))
+    2. Dans ce fichier, cherchez (en utilisant Ctrl+F) la ligne indiquant `LoadModule rewrite_module modules/mod_rewrite.so` et vérifiez qu'elle est décommentée (sans `#` devant). Si la ligne est commentée, retirez le `#`, puis sauvegardez le fichier (Ctrl+S).
+- La réécriture d'URL est autorisée pour le répertoire
+    1. Dans ce même fichier, repérez (toujours en utilisant Ctrl+F) `<Directory "/var/www/html">` (distribution Linux) ou `<Directory "C:/xampp/htdocs">` (avec XAMPP) par exemple)
+    2. À l'intérieur de ce bloc, vérifiez que `AllowOverride` est paramétré sur `All`. La ligne doit ressembler à `AllowOverride All`. Si ce n'est pas le cas, remplacez le texte pour obtenir le résultat ci-avant.
 
-# Étape ?/? : Configuration de votre installation
+Une fois ces deux points vérifiés, votre serveur Apache pourra effectuer des réécritures d'URL.
+
+# Initialisation de l'installation
+Téléchargez la dernière version du projet :
+- Soit en cliquant [ici](https://github.com/MarioSwitch/Freedictions/archive/refs/heads/main.zip), puis en extrayant le fichier `Freedictions-main.zip` une fois téléchargé. Vous obtenez alors un dossier (ou répertoire) nommé `Freedictions-main`.
+- Soit en saisissant `git clone https://github.com/MarioSwitch/Freedictions` dans un terminal. Vous obtenez alors un dossier (ou répertoire) nommé `Freedictions`.
+
+Placez ensuite le **contenu** de ce répertoire (`strings`, `svg`, `views`, `.gitignore`, ..., `time.js.php`) là où vous le souhaitez.
+
+Si vous choisissez de déplacer le dossier (et non son contenu), vous devrez ajouter son nom au chemin d'accès (ex. `C:/xampp/htdocs/Freedictions-main` ou `/var/www/html/Freedictions`. Pour des installations publiques, cela implique également que l'URL sera de la forme `votre-domaine.fr/Freedictions` par exemple.
+
+# Configuration de l'installation
 ## Fichier ``config.php``
 Pour que votre installation soit fonctionnelle, vous devez déclarer un certain nombre de constantes de configuration dans un fichier nommé ``config.php`` situé à la racine du projet.
 
@@ -40,6 +64,9 @@ const CONFIG_PATH = "/v3"; // Répertoire où se situe le site sur le serveur we
 ## Autres configurations
 N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /v3/`` »), en remplaçant « ``/v3/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
 
-# Notes
-## Responsabilité des auteurs et contributeurs du logiciel
-Nous rappelons que les auteurs principaux (**_MarioSwitch_** et **_yoshakami_**), ainsi que tous les contributeurs ayant participé au projet, de quelque manière que ce soit, ne sauraient être tenus responsables de tout contenu publié sur une installation publique.
+# Tests et finalisation
+N'oubliez pas  d'élever (au moins) un compte au rang de modérateur. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (remplacez le `0` initialement présent par un `1`).
+
+Attention : ces utilisateurs pourront créer des prédictions sans approbation, supprimer d'autres comptes, etc.
+
+N'élevez au rang de modérateur que les utilisateurs en qui vous avez confiance.
