@@ -30,7 +30,7 @@ Pour s'assurer de leur activation, vérifiez les points suivants :
     1. Dans ce même fichier, repérez (toujours en utilisant Ctrl+F) `<Directory "/var/www/html">` (distribution Linux) ou `<Directory "C:/xampp/htdocs">` (avec XAMPP) par exemple)
     2. À l'intérieur de ce bloc, vérifiez que `AllowOverride` est paramétré sur `All`. La ligne doit ressembler à `AllowOverride All`. Si ce n'est pas le cas, remplacez le texte pour obtenir le résultat ci-avant.
 
-Une fois ces deux points vérifiés, votre serveur Apache pourra effectuer des réécritures d'URL.
+Une fois ces deux points vérifiés, redémarrez votre serveur Apache pour appliquer les changements. Il pourra alors effectuer des réécritures d'URL.
 
 # Initialisation de l'installation
 Téléchargez la dernière version du projet :
@@ -62,10 +62,18 @@ const CONFIG_PATH = "/v3"; // Répertoire où se situe le site sur le serveur we
 ```
 
 ## Autres configurations
-N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /v3/`` »), en remplaçant « ``/v3/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
+- N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /v3/`` »), en remplaçant « ``/v3/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
+
+- N'oubliez pas non plus de définir UTC comme fuseau horaire par défaut du SGBD. Pour cela, modifiez le fichier de configuration (`/etc/mysql/my.cnf` sur une distribution Linux), et ajoutez-y (à la fin du fichier) :
+```
+[mysqld]
+default_time_zone = '+00:00'
+```
+
+Sauvegardez, puis redémarrez votre SGBD pour appliquer les modifications.
 
 # Tests et finalisation
-N'oubliez pas  d'élever (au moins) un compte au rang de modérateur. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (remplacez le `0` initialement présent par un `1`).
+N'oubliez pas d'élever (au moins) un compte au rang de modérateur. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (remplacez le `0` initialement présent par un `1`).
 
 Attention : ces utilisateurs pourront créer des prédictions sans approbation, supprimer d'autres comptes, etc.
 
