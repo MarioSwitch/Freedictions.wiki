@@ -1,18 +1,28 @@
 # Récapitulatif
-| Version | Statut |      Commits       |          Dates           |        Contributeurs         |
-| :-----: | :----: | :----------------: | :----------------------: | :--------------------------: |
-|   3.0   | Alpha  | *En développement* |      Novembre 2024       |        *MarioSwitch*         |
-|   2.1   | Stable |  2.1.28 – 2.1.61   | Septembre – Octobre 2024 |        *MarioSwitch*         |
-|   2.1   |  Bêta  |  2.1.17 – 2.1.27   |      Septembre 2024      |        *MarioSwitch*         |
-|   2.1   | Alpha  |   2.1.1 – 2.1.16   |  Août – Septembre 2024   |        *MarioSwitch*         |
-|   2.0   | Stable |  2.0.33 – 2.0.57   |    Janvier – Mai 2024    |        *MarioSwitch*         |
-|   2.0   | Stable |  Commits 42 – 60   |   Juin – Décembre 2023   |        *MarioSwitch*         |
-|   2.0   |  Bêta  |  Commits 29 – 41   |     Mai – Juin 2023      |        *MarioSwitch*         |
-|   1.1   | Stable |   Commits 8 – 28   |     Avril – Mai 2023     |        *MarioSwitch*         |
-|   1.0   | Stable |   Commits 1 – 7    |     Mai – Juin 2022      | *MarioSwitch* et *yoshakami* |
+| Version |       Premier commit        |      Dernier commit      |
+| :-----: | :-------------------------: | :----------------------: |
+|   3.0   | 3.0.0-alpha1<br>7 nov. 2024 |    *En développement*    |
+|   2.1   | 2.1.alpha1<br>22 août 2024  |  2.1.61<br>23 oct. 2024  |
+|   2.0   |  Commit 29<br>30 mai 2023   |  2.0.57<br>31 mai 2024   |
+|   1.1   |  Commit 8<br>28 avr. 2023   | Commit 28<br>9 mai 2023  |
+|   1.0   |   Commit 1<br>2 juin 2022   | Commit 7<br>22 août 2022 |
+
+La dernière version correspond au code actuellement présent sur la page [Code](https://github.com/MarioSwitch/Freedictions) (dernier commit sur `main`).
+
+Les anciennes versions (à leur dernier commit) sont disponibles sur la page [Releases](https://github.com/MarioSwitch/Freedictions/releases).
 
 # Détails
 ## Version 3
+La version 3 est actuellement en développement au stade alpha.
+
+La mise en ligne publique de cette nouvelle version date du 10 décembre 2024.
+
+Nouveautés : 
+- Renommage du projet (_Better Twitch Predictions_ devient _Freedictions_)
+- Refonte graphique (icônes, polices, couleurs)
+- Utilisation de RewriteRules pour simplifier les URLs
+- Utilisation de Weblate pour les traductions
+- Clarification des informations affichées (suppression de statistiques et de pages peu utiles)
 
 ## Version 2
 ### Version 2.1 (22 août – 23 octobre 2024)
