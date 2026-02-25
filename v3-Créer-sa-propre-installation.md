@@ -64,10 +64,11 @@ const CONFIG_PATH = "/freedictions"; // Répertoire où se situe le site sur le 
 ## Autres configurations
 - N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /freedictions/`` »), en remplaçant « ``/freedictions/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
 
-- N'oubliez pas non plus de définir UTC comme fuseau horaire par défaut du SGBD. Pour cela, modifiez le fichier de configuration (`/etc/mysql/my.cnf` sur une distribution Linux), et ajoutez-y (à la fin du fichier) :
+- N'oubliez pas non plus de définir UTC comme fuseau horaire par défaut du SGBD, ainsi que d'activer l'exécution des évènements de manière persistante. Pour cela, modifiez le fichier de configuration (`/etc/mysql/my.cnf` sur une distribution Linux), et ajoutez-y (à la fin du fichier) :
 ```
 [mysqld]
 default_time_zone = '+00:00'
+event_scheduler = ON
 ```
 
 Sauvegardez, puis redémarrez votre SGBD pour appliquer les modifications.
