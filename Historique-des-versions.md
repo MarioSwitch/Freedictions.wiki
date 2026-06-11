@@ -1,13 +1,13 @@
 # Récapitulatif
-| Version |       Premier commit        |      Dernier commit      | Liens                                                                   |
-| :-----: | :-------------------------: | :----------------------: | ----------------------------------------------------------------------- |
-|    3    | 3.0.0-alpha1<br>7 nov. 2024 |    *Voir branche v3*     | [Branche v3](https://github.com/MarioSwitch/Freedictions/tree/v3)       |
-|   2.2   |  2.2.0-a1<br>28 sep. 2025   |   *Voir branche v2.2*    | [Branche v2.2](https://github.com/MarioSwitch/Freedictions/tree/v2.2)   |
-|   2.1   |   2.1.62<br>28 sep. 2025    |   *Voir branche v2.1*    | [Branche v2.1](https://github.com/MarioSwitch/Freedictions/tree/v2.1)   |
-|   2.1   | 2.1.alpha1<br>22 août 2024  |  2.1.61<br>23 oct. 2024  | [Tag v2.1.61](https://github.com/MarioSwitch/Freedictions/tree/v2.1.61) |
-|   2.0   |  Commit 29<br>30 mai 2023   |  2.0.57<br>31 mai 2024   | [Tag v2.0.57](https://github.com/MarioSwitch/Freedictions/tree/v2.0.57) |
-|   1.1   |  Commit 8<br>28 avr. 2023   | Commit 28<br>9 mai 2023  | [Tag v1.1](https://github.com/MarioSwitch/Freedictions/tree/v1.1)       |
-|   1.0   |   Commit 1<br>2 juin 2022   | Commit 7<br>22 août 2022 | [Tag v1.0](https://github.com/MarioSwitch/Freedictions/tree/v1.0)       |
+| Version        | Premier commit               | Dernier commit            | Liens                                                                   |
+| :------------: | :--------------------------: | :-----------------------: | :---------------------------------------------------------------------: |
+| 3              | 3.0.0-alpha1<br> 7 nov. 2024 | *Voir branche v3*         | [Branche v3](https://github.com/MarioSwitch/Freedictions/tree/v3)       |
+| 2.2            | 2.2.0-a1    <br>28 sep. 2025 | *Voir branche v2.2*       | [Branche v2.2](https://github.com/MarioSwitch/Freedictions/tree/v2.2)   |
+| 2.1.62 – 2.1.* | 2.1.62      <br>28 sep. 2025 | *Voir branche v2.1*       | [Branche v2.1](https://github.com/MarioSwitch/Freedictions/tree/v2.1)   |
+| 2.1.0 – 2.1.61 | 2.1.alpha1  <br>22 août 2024 | 2.1.61   <br>23 oct. 2024 | [Tag v2.1.61](https://github.com/MarioSwitch/Freedictions/tree/v2.1.61) |
+| 2.0            | Commit 29   <br>30 mai 2023  | 2.0.57   <br>31 mai 2024  | [Tag v2.0.57](https://github.com/MarioSwitch/Freedictions/tree/v2.0.57) |
+| 1.1            | Commit 8    <br>28 avr. 2023 | Commit 28<br> 9 mai 2023  | [Tag v1.1](https://github.com/MarioSwitch/Freedictions/tree/v1.1)       |
+| 1.0            | Commit 1    <br> 2 juin 2022 | Commit 7 <br>22 août 2022 | [Tag v1.0](https://github.com/MarioSwitch/Freedictions/tree/v1.0)       |
 
 La dernière version correspond au code actuellement présent sur la page [Code](https://github.com/MarioSwitch/Freedictions).
 
