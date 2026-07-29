@@ -65,7 +65,7 @@ const CONFIG_PATH = "/freedictions"; // Répertoire où se situe le site sur le 
 - N'oubliez pas de mettre à jour la ligne 2 du fichier ``.htaccess`` (« ``RewriteBase /freedictions/`` »), en remplaçant « ``/freedictions/`` » par le répertoire où se situe votre installation. Il s'agit normalement du même chemin que la constante ``CONFIG_PATH``, à l'exception de l'ajout du « / » ou « \ » final.
 
 - N'oubliez pas non plus de définir UTC comme fuseau horaire par défaut du SGBD, ainsi que d'activer l'exécution des évènements de manière persistante. Pour cela, modifiez le fichier de configuration (`/etc/mysql/my.cnf` sur une distribution Linux), et ajoutez-y (à la fin du fichier) :
-```
+```ini
 [mysqld]
 default_time_zone = '+00:00'
 event_scheduler = ON
@@ -74,8 +74,7 @@ event_scheduler = ON
 Sauvegardez, puis redémarrez votre SGBD pour appliquer les modifications.
 
 # Tests et finalisation
-N'oubliez pas d'élever (au moins) un compte au rang de modérateur. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (remplacez le `0` initialement présent par un `1`).
-
-Attention : ces utilisateurs pourront créer des prédictions sans approbation, supprimer d'autres comptes, etc.
-
-N'élevez au rang de modérateur que les utilisateurs en qui vous avez confiance.
+N'oubliez pas d'élever le niveau de permissions d'au moins un utilisateur en qui vous avez confiance. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (valeurs de 0 à 3, voir la page [Permissions](../v3-Permissions)) :
+```sql
+UPDATE `users` SET `mod` = [0-3] WHERE `username` = [username];
+```
