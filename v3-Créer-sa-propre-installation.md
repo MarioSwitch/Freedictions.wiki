@@ -74,7 +74,7 @@ event_scheduler = ON
 Sauvegardez, puis redémarrez votre SGBD pour appliquer les modifications.
 
 # Tests et finalisation
-N'oubliez pas d'élever le niveau de permissions d'au moins un utilisateur en qui vous avez confiance. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (valeurs de 0 à 3, voir la page [Permissions](../v3-Permissions)) :
+N'oubliez pas d'élever le niveau de permissions d'au moins un utilisateur en qui vous avez confiance. Pour ce faire, mettez à jour votre base de données en modifiant l'attribut `mod` des utilisateurs concernés (valeurs de 0 à 3, voir la page [Permissions](https://github.com/MarioSwitch/Freedictions/wiki/v3-Permissions)) :
 ```sql
 UPDATE `users` SET `mod` = [0-3] WHERE `username` = [username];
 ```
