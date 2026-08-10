@@ -26,7 +26,7 @@ Nouveautés :
 - Clarification des informations affichées (suppression de statistiques et de pages peu utiles)
 
 ## Version 2
-### Version 2.1 (22 août – 30 septembre 2025)
+### Version 2.1 (22 août 2024 – 30 septembre 2025)
 La version 2.1 est développée dans le but d'implémenter un système de traduction fiable, en remplaçant les textes initialement présents par des clés de traduction et l'ajout d'un fichier `strings` associant clés et textes pour chaque langue.
 
 Une période « alpha » a duré du 22 août (`2.1.alpha1`) au 2 septembre 2024 (`2.1.alpha16`). La période « bêta », quant à elle, a duré du 2 (`2.1.beta17`) au 11 (`2.1.beta27`) septembre 2024. Les versions du 13 septembre 2024 (`2.1.28`) au 30 septembre 2025 (`2.1.65`) sont donc considérées comme « stables ».
